@@ -18,7 +18,9 @@ with open("movies.csv", 'r', encoding = 'utf-8') as file:
             )
         
 
-with open("filtrati.csv", 'w', encoding = 'utf-8') as file:
+with open("filtrati.csv", 'w', encoding = 'utf-8',newline='') as file:
+    # NOTA: il parametro lineterminator evita che in output
+    # su windows (e SOLO su windows...) venga inserito uno \n
     csvWriter = csv.writer(file)
     csvWriter.writerow(["Name", "Year", "Director"])
     csvWriter.writerows(filtrati)
