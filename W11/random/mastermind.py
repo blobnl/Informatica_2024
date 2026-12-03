@@ -10,9 +10,18 @@ Gli input non validi non consumano un tentativo.
 nuovo ad ogni giro
 
 '''
+import random
+
 def numeroSegreto():
     # quali e quante soluzioni?
-    pass
+    valori = [1,2,3,4,5,6]
+    numeri = random.sample(valori, k = 4)
+    segreto = ''
+    for numero in numeri:
+        segreto += str(numero)
+        
+    print(segreto)
+    return segreto
 
 
 def leggi_tentativo():

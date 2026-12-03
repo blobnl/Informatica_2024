@@ -10,10 +10,26 @@ Sollevare un’eccezione con raise
 def volumeCubo(lato):
     # calcolare volume
     # cosa succede se il lato è <= 0?
-    pass
+    # if lato <= 0:
+    #     return 0
+    
+    if lato <= 0:
+        raise ValueError
+    
+    volume = lato ** 3
+    return volume
 
 
 
 def main():
-    lato = float(input("inserire valore lato cubo: "))
-    print(f'Il volume di un cubo con lato {lato} è {volumeCubo(lato)}')
+    corretto = False
+    while not corretto:
+        try:
+            lato = float(input("inserire valore lato cubo: "))
+            print(f'Il volume di un cubo con lato {lato} è {volumeCubo(lato)}')
+            corretto = True
+
+        except Exception as e:
+            print("Si è generato un errore: ", e)
+        
+main()

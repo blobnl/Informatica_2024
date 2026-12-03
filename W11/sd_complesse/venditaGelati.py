@@ -22,5 +22,39 @@ vanilla       8580.0    7201.25   8900.0  24681.25
               42691.75  33781.8   40177.5 
 
 '''
+def leggiVendite(filename):
+    vendite = {}
+    with open(filename) as file:
+        for riga in file:
+            parti = riga.strip().split(':')
+            gusto = parti[0]
+            incassi = []
+            for i in range(1,len(parti)):
+                incassi.append(float(parti[i]))
+            vendite[gusto] = incassi
+    
+    return vendite
 
+def stampaVendite(incassi):
+    incassiNegozi = [0] * len(list(incassi.values())[0])
+    # per ogni gusto...
+    for gusto in sorted(incassi):
+        print(f'{gusto:20s}', end = '')
+        for (idx, valore) in enumerate(incassi[gusto]):
+            print(f'{valore:15.2f}', end = '')
+            incassiNegozi[idx] += valore
+        print(f'{sum(incassi[gusto]):15.2f}')
+        
+    # stampa vendite per negozio
+    nome = ' '
+    print(f'{nome:20s}', end = '')
+    for valore in incassiNegozi:
+        print(f'{valore:15.2f}', end = '')
+    print()
+
+def main():
+    vendite = leggiVendite('icecream.txt')
+    stampaVendite(vendite)
+    
+main()
 
