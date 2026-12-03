@@ -16,13 +16,42 @@ sempre o solo per gli spostamenti in salita.
 L’azienda ha un solo ascensore, che inizialmente si trova al piano 0,
 e lo spostamento di un piano richiede un consumo di 100W
 
+
+ALGORITMO
+per ogni spostamento:
+    aggiorna SR
+    se lo spostamento è in salita:
+        aggiorna CR
     
+    
+aggiorna acsensore(start,end):
+    numeroPiani = abs(pianoAscensore - start) + abs(start - end)
+    ascensore.piano = end
+    ascensore.spostamenti +=numPiani
 """
 WATT = 100
 
+def aggiorna(ascensore, start, end):
+    ascensore['sp'] += abs(ascensore['piano'] - start) + abs(start - end)
+    ascensore['piano'] = end
 
 def main():
-    pass
+    sr = {'piano' : 0, 'sp' : 0}
+    cr = dict(sr) 
+    
+    with open('movimenti.txt') as file:
+        for riga in file:
+            parti = riga.strip().split()
+            (start,end) = (int(parti[0]), int(parti[1]))
+            aggiorna(sr, start, end)
+            if end > start:
+                aggiorna(cr, start, end)
+                
+    # stampa statistiche
+    print(f'Ascensore senza risparmio, spostamenti = {sr['sp']}')
+    print(f'Ascensore con risparmio, spostamenti = {cr['sp']}')
+    
+    
     
 main()
         
