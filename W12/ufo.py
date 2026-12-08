@@ -28,6 +28,7 @@ def leggiFileAvvistamenti(filename):
 
     # recupero max occorrenze
     # 1. ordinare gli items del dizionario per occorrenza (paese, occorrenza)
+    # 2. calcolare il massimo delle coppie (paese,occorrenze) rispetto al campo occorrenze
     max_paese = max(paesi.items(), key = operator.itemgetter(1))
     max_forma = max(forme.items(), key = operator.itemgetter(1))
 
